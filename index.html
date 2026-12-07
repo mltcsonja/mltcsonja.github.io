@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sonja · Product Designer</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;1,400&family=Inter:wght@900&family=Special+Gothic+Expanded+One&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --text-primary: #000000;
+            --text-secondary: rgba(0, 0, 0, 0.72);
+            --text-muted: rgba(0, 0, 0, 0.55);
+            --text-accent: #0121B7;
+
+            --border-subtle: rgba(0, 0, 0, 0.10);
+
+            --surface-primary: #ffffff;
+            --surface-subtle: rgba(0, 0, 0, 0.05);
+
+            /* Floating controls */
+            --surface-control: #f3f3f3;
+            --surface-control-hover: #e6e6e6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--surface-primary);
+            color: var(--text-primary);
+            font-family: "Host Grotesk", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-nav {
+            width: 100%;
+            height: 72px;
+            padding: 0 120px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 100px;
+        }
+
+        .top-nav a {
+            font-family: "Host Grotesk", sans-serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 24px;
+            letter-spacing: 0;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .top-nav a:hover {
+            color: var(--text-accent);
+            text-decoration: underline;
+        }
+
+        .hero {
+            width: 100%;
+            padding: 70px 120px 0 120px;
+            margin-bottom: 100px;
+        }
+
+        .hero-title {
+            font-family: "Special Gothic Expanded One", sans-serif;
+            font-weight: 400;
+            font-size: 44px;
+            line-height: 57px;
+            letter-spacing: 0;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: inline-block;
+            cursor: default;
+            background-image: linear-gradient(90deg,
+                    #FF5500 0%,
+                    #FF5500 20%,
+                    #FF6B7B 34%,
+                    #F455B8 46%,
+                    #783D99 58%,
+                    #081F66 74%,
+                    #081F66 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: color 0.35s ease;
+        }
+
+        .hero-title:hover {
+            color: transparent;
+            cursor: default;
+        }
+
+
+        .hero-description {
+            max-width: 800px;
+            font-family: "Host Grotesk", sans-serif;
+            font-weight: 400;
+            font-size: 28px;
+            line-height: 37px;
+            letter-spacing: 0;
+            color: var(--text-primary);
+        }
+
+        .marquee-section {
+            width: 100%;
+            height: 324px;
+            background-color: #000000;
+            padding: 12px 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 80s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-group {
+            display: flex;
+            gap: 12px;
+            padding-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .marquee-card {
+            width: 300px;
+            height: 300px;
+            border-radius: 32px;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        @keyframes marquee-scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
+            }
+        }
+
+        .project-stack {
+            position: relative;
+            width: 100%;
+        }
+
+        .project-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Removes the tiny 4px white gap browsers add under images */
+        }
+
+        .vw-section {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1440 / 1121;
+            background: linear-gradient(180deg, #0021BA 0%, #001679 65%);
+            padding-top: 5.556%;
+            overflow: hidden;
+        }
+
+        .vw-title {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            font-family: "Inter", sans-serif;
+            font-weight: 900;
+            font-size: 13.194vw;
+            line-height: 0.842;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            background-image: radial-gradient(circle at center,
+                    #7DF9FF 0%,
+                    #7DF9FF 14%,
+                    #8298FF 46%,
+                    #8298FF 100%);
+            background-size: 250% 250%;
+            background-position: 0% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0.9;
+
+            animation: vw-glow-move 6s ease-in-out infinite;
+        }
+
+        @keyframes vw-glow-move {
+            0% {
+                background-position: 0% 100%;
+                /* Top-right */
+            }
+
+            25% {
+                background-position: 100% 100%;
+                /* Top-left */
+            }
+
+            50% {
+                background-position: 100% 0%;
+                /* Bottom-left */
+            }
+
+            75% {
+                background-position: 0% 0%;
+                /* Bottom-right */
+            }
+
+            100% {
+                background-position: 0% 100%;
+                /* Back to top-right */
+            }
+        }
+
+        .vw-phones {
+            position: absolute;
+            z-index: 2;
+            bottom: -3px;
+            /* Extra buffer so sub-pixel rounding never exposes the blue */
+            left: 50%;
+            transform: translateX(-50%) translateZ(0);
+            width: 73.26%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+        }
+
+        @keyframes vw-glow-move {
+            0% {
+                background-position: 15% 80%;
+                /* Top-right */
+            }
+
+            25% {
+                background-position: 85% 75%;
+                /* Top-left */
+            }
+
+            50% {
+                background-position: 75% 20%;
+                /* Bottom-left */
+            }
+
+            75% {
+                background-position: 20% 25%;
+                /* Bottom-right */
+            }
+
+            100% {
+                background-position: 15% 80%;
+                /* Back to top-right */
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .vw-title {
+                animation: none;
+            }
+        }
+
+        .acebears-section {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .acebears-bg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .falling-symbols {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .symbol {
+            position: absolute;
+            top: -12%;
+            width: 3.5%;
+            height: auto;
+            display: block;
+            animation-name: symbol-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: top, transform;
+        }
+
+        /* Left side symbols */
+        .symbol-1 {
+            left: 6%;
+            width: 3.2%;
+            animation-duration: 11s;
+            animation-delay: -2s;
+        }
+
+        .symbol-2 {
+            left: 16%;
+            width: 3.6%;
+            animation-duration: 14s;
+            animation-delay: -9s;
+        }
+
+        .symbol-3 {
+            left: 22%;
+            width: 3.8%;
+            animation-duration: 12s;
+            animation-delay: -5s;
+        }
+
+        /* Right side symbols */
+        .symbol-4 {
+            left: 78%;
+            width: 3.4%;
+            animation-duration: 13s;
+            animation-delay: -4s;
+        }
+
+        .symbol-5 {
+            left: 86%;
+            width: 3.2%;
+            animation-duration: 10s;
+            animation-delay: -8s;
+        }
+
+        .symbol-6 {
+            left: 91%;
+            width: 3.8%;
+            animation-duration: 15s;
+            animation-delay: -1s;
+        }
+
+        @keyframes symbol-fall {
+            0% {
+                top: -12%;
+                transform: translateX(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateX(14px) rotate(180deg);
+            }
+
+            100% {
+                top: 112%;
+                transform: translateX(-10px) rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .symbol {
+                animation: none;
+            }
+        }
+
+        .float-btn {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9999px;
+            background-color: var(--surface-primary);
+            color: var(--text-primary);
+
+            font-family: "Host Grotesk", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 18px;
+            line-height: 24px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (max-width: 640px) {
+            .float-btn.float-btn--with-icon {
+                width: 44px;
+                height: 44px;
+                padding: 0 !important;
+                gap: 0 !important;
+                box-sizing: border-box;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .float-btn.float-btn--with-icon .float-btn__label {
+                display: none !important;
+            }
+
+            .float-btn.float-btn--with-icon svg {
+                display: block;
+                width: 24px;
+                height: 24px;
+                margin: 0 !important;
+                flex-shrink: 0;
+            }
+
+            .float-btn.float-btn--bottom-left {
+                left: 8px !important;
+                bottom: 8px !important;
+            }
+
+            .float-btn.float-btn--with-icon {
+                left: 16px !important;
+                bottom: 16px !important;
+            }
+        }
+
+        .float-btn.float-btn--with-icon {
+            padding: 12px 16px 12px 24px;
+        }
+
+        .float-btn.float-btn--icon-only {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        .float-btn.float-btn--bottom-left {
+            left: 32px;
+            bottom: 32px;
+            transform: none;
+        }
+
+        .float-btn.float-btn--section-bottom-left {
+            left: 32px;
+            bottom: 32px;
+            transform: none;
+        }
+
+        .float-btn span {
+            display: inline-block;
+            position: relative;
+            top: -1px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .float-btn:hover {
+            background-color: var(--surface-control-hover);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+        }
+
+        .scroll-blur-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            pointer-events: none;
+            opacity: 0;
+            background-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(56px) saturate(185%) contrast(92%);
+            -webkit-backdrop-filter: blur(56px) saturate(185%) contrast(92%);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity;
+        }
+
+        .scroll-blur-overlay.is-active {
+            opacity: 1;
+        }
+
+        .float-btn.is-fading {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .float-btn svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .float-btn.float-btn--back-to-top {
+            bottom: 20px !important;
+        }
+
+        @media (max-width: 640px) {
+            .float-btn.float-btn--back-to-top {
+                bottom: 12px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-blur-overlay {
+                display: none;
+            }
+
+            .float-btn.is-fading {
+                transition: none;
+            }
+        }
+
+        .image-frame {
+            position: relative;
+            display: block;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .image-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .image-frame--with-gradient::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            background: radial-gradient(ellipse 38% 34% at 0% 100%,
+                    rgba(0, 0, 0, 0.74) 0%,
+                    rgba(0, 0, 0, 0.34) 45%,
+                    rgba(0, 0, 0, 0) 100%);
+        }
+
+        .float-btn.float-btn--bottom-left {
+            left: 32px;
+            bottom: 32px;
+            transform: none;
+        }
+
+        .detail-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+
+            background-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(56px) saturate(185%) contrast(92%);
+            -webkit-backdrop-filter: blur(56px) saturate(185%) contrast(92%);
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+        }
+
+        .detail-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .detail-modal {
+            scrollbar-width: none;
+            position: relative;
+            width: 100%;
+            max-width: 920px;
+            height: calc(100dvh - 200px);
+            max-height: calc(100dvh - 200px);
+            overflow-y: auto;
+
+            background-color: var(--surface-primary);
+            color: var(--text-primary);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+
+            opacity: 0;
+            transform: translateY(14px) scale(0.97);
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .detail-modal::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal {
+                border-radius: 22px;
+                padding: 24px;
+                height: calc(100dvh - 200px);
+                max-height: calc(100dvh - 200px);
+            }
+        }
+
+        .detail-modal-backdrop.is-open .detail-modal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .detail-modal__close {
+            position: sticky;
+            top: 0;
+            float: right;
+            z-index: 2;
+
+            width: 44px;
+            height: 44px;
+            margin: 0 0 20px 32px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Host Grotesk", sans-serif;
+            color: var(--text-primary);
+            background-color: var(--surface-control);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .detail-modal__close:hover {
+            background-color: var(--surface-control-hover);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            transform: scale(1.01);
+        }
+
+        .detail-modal__close svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            display: block;
+            transform-origin: center;
+            transform: scale(1);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .detail-modal__close:hover svg {
+            transform: scale(1.12);
+        }
+
+        .detail-modal__divider {
+            border: none;
+            border-top: 0.5px solid var(--border-subtle);
+            margin: 24px 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .detail-modal__close,
+            .detail-modal__close svg {
+                transition: none;
+            }
+
+            .detail-modal__close:hover,
+            .detail-modal__close:hover svg {
+                transform: none;
+            }
+        }
+
+        .detail-modal__content {
+            clear: both;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        .detail-modal__title {
+            margin: 0 0 24px;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 40px;
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .detail-modal__subtitle {
+            margin: 0 0 8px;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .detail-modal__body p {
+            margin: 0 0 24px;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .detail-modal__body img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal {
+                border-radius: 22px;
+                padding: 28px 24px 32px;
+            }
+
+            .detail-modal__title {
+                font-size: 32px;
+                line-height: 1.3;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .detail-modal-backdrop,
+            .detail-modal,
+            .detail-modal__close {
+                transition: none;
+            }
+        }
+
+        .detail-modal__meta {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin: 20px 0 24px;
+        }
+
+        .detail-modal__meta-item {
+            background-color: var(--surface-subtle);
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: left;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        .detail-modal__meta-label {
+            font-size: 12px;
+            line-height: 1.3;
+            color: rgba(0, 0, 0, 0.5);
+            margin-bottom: 4px;
+        }
+
+        .detail-modal__meta-value {
+            font-size: 16px;
+            line-height: 1.4;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .detail-modal__meta.detail-modal__meta--3col {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            width: 100% !important;
+            max-width: none !important;
+            box-sizing: border-box;
+        }
+
+        .detail-modal__meta.detail-modal__meta--outlined {
+            gap: 12px !important;
+        }
+
+        .detail-modal__meta.detail-modal__meta--outlined .detail-modal__meta-item {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            box-sizing: border-box;
+        }
+
+        .detail-modal__meta--outlined .detail-modal__meta-value:first-of-type {
+            font-weight: 700 !important;
+            margin-bottom: 8px;
+            color: var(--text-secondary) !important;
+        }
+
+        .detail-modal__meta--outlined .detail-modal__meta-value {
+            color: var(--text-secondary) !important;
+        }
+
+        .detail-modal__meta-emoji {
+            display: inline-block;
+            font-size: 24px;
+            line-height: 1;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal__meta.detail-modal__meta--3col {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        .detail-modal .is-muted {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal__meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .detail-modal__steps {
+            list-style: none;
+            margin: 28px 0;
+            padding: 0;
+            border-top: 0.5px solid var(--border-subtle);
+        }
+
+        .detail-modal__step {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr);
+            column-gap: 16px;
+            align-items: start;
+            padding: 24px 0;
+            border-bottom: 0.5px solid var(--border-subtle);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        .detail-modal__step-num {
+            font-size: 20px;
+            line-height: 1.25;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .detail-modal__step-title {
+            margin: 1px 0 8px;
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .detail-modal__body .detail-modal__step-desc {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.55;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .detail-modal__body p strong {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal__step {
+                grid-template-columns: 44px minmax(0, 1fr);
+                column-gap: 12px;
+                padding: 20px 0;
+            }
+
+            .detail-modal__step-num {
+                font-size: 20px;
+            }
+        }
+
+        .detail-modal__spacer {
+            height: 24px;
+        }
+
+        .detail-modal__quote {
+            margin: 24px 0;
+            padding: 18px 20px;
+            background-color: var(--surface-subtle);
+            border: 0.5px solid var(--border-subtle);
+            border-radius: 14px;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .detail-modal::before {
+            content: "";
+            position: sticky;
+            top: -32px;
+            z-index: 1;
+            display: block;
+            height: 120px;
+            margin: -32px -32px -88px;
+            background: linear-gradient(to bottom,
+                    rgba(255, 255, 255, 1) 0%,
+                    rgba(255, 255, 255, 0.96) 22%,
+                    rgba(255, 255, 255, 0.8) 45%,
+                    rgba(255, 255, 255, 0.45) 68%,
+                    rgba(255, 255, 255, 0.15) 85%,
+                    rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .detail-modal.is-scrolled::before {
+            opacity: 1;
+        }
+
+        #detailModalBackdrop {
+            background-color: rgba(0, 0, 0, 0.40);
+        }
+
+        @media (max-width: 640px) {
+            .detail-modal::before {
+                top: -29px;
+                margin: -28px -24px -92px;
+            }
+        }
+
+        .site-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 48px;
+            font-family: "Host Grotesk", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            color: var(--text-primary);
+            background-color: var(--surface-primary);
+        }
+
+        .site-footer span,
+        .site-footer .back-to-top {
+            position: static;
+            display: inline-block;
+            opacity: 1;
+            visibility: visible;
+            font-family: "Host Grotesk", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .site-footer .back-to-top:hover {
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .top-nav {
+                padding: 0 32px;
+                gap: 40px;
+            }
+
+            .hero {
+                padding: 56px 32px 0 32px;
+                margin-bottom: 64px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+                line-height: 42px;
+            }
+
+            .hero-description {
+                font-size: 22px;
+                line-height: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="top"></div>
+    <div class="scroll-blur-overlay" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/sonjamiletic/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:sonja.miletic@icloud.com">Email</a>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">Hi, I’m Sonja</h1>
+        <p class="hero-description">
+            I turn ideas, new technologies, and complex problems into high-craft
+            digital products, clean interfaces and experiences people can understand.
+        </p>
+    </section>
+
+    <section class="marquee-section" aria-label="Design components showcase">
+        <div class="marquee-track">
+
+            <div class="marquee-group">
+                <img src="images/card-1.webp" alt="Groceries budget widget" class="marquee-card" />
+                <img src="images/card-2.webp" alt="Navigation bar UI" class="marquee-card" />
+                <img src="images/card-3.webp" alt="New insight AI summary card" class="marquee-card" />
+                <img src="images/card-4.webp" alt="Digital wallet cards" class="marquee-card" />
+                <img src="images/card-5.webp" alt="EV speedometer gauge" class="marquee-card" />
+                <img src="images/card-1.webp" alt="Groceries budget widget" class="marquee-card" />
+                <img src="images/card-2.webp" alt="Navigation bar UI" class="marquee-card" />
+                <img src="images/card-3.webp" alt="New insight AI summary card" class="marquee-card" />
+                <img src="images/card-4.webp" alt="Digital wallet cards" class="marquee-card" />
+                <img src="images/card-5.webp" alt="EV speedometer gauge" class="marquee-card" />
+            </div>
+
+            <div class="marquee-group" aria-hidden="true">
+                <img src="images/card-1.webp" alt="" class="marquee-card" />
+                <img src="images/card-2.webp" alt="" class="marquee-card" />
+                <img src="images/card-3.webp" alt="" class="marquee-card" />
+                <img src="images/card-4.webp" alt="" class="marquee-card" />
+                <img src="images/card-5.webp" alt="" class="marquee-card" />
+                <img src="images/card-1.webp" alt="" class="marquee-card" />
+                <img src="images/card-2.webp" alt="" class="marquee-card" />
+                <img src="images/card-3.webp" alt="" class="marquee-card" />
+                <img src="images/card-4.webp" alt="" class="marquee-card" />
+                <img src="images/card-5.webp" alt="" class="marquee-card" />
+            </div>
+
+        </div>
+    </section>
+
+    <section class="project-stack" aria-label="Portfolio projects">
+        <img src="images/project-1.webp" alt="" class="project-image" />
+        <div class="image-frame image-frame--with-gradient">
+            <img src="images/everli-creme-recipes.webp" alt="" class="project-image" loading="lazy" />
+            <a href="#modal-everli-creme" data-modal-target="modal-everli-creme"
+                class="float-btn float-btn--with-icon float-btn--bottom-left">
+                <span class="float-btn__label">Learn more</span>
+                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19.7221 16.1512L18.1055 16.1521L18.1072 11.3208L9.41071 20.0173L8.26697 18.8736L16.9635 10.177L12.1322 10.1788L12.1322 8.56306H18.779C19.0289 8.56314 19.2685 8.66243 19.4452 8.83911C19.6218 9.0158 19.7211 9.25541 19.7212 9.50528V16.1521L19.7221 16.1512Z"
+                        fill="black" />
+                </svg>
+
+            </a>
+        </div>
+        <img src="images/creme-everli.webp" alt="" class="project-image" loading="lazy" />
+    </section>
+
+    <section class="vw-section" style="position: relative;">
+        <h2 class="vw-title">
+            VOLKSWAGEN<br />
+            AUTONOMOUS<br />
+            RIDE-HAILING
+        </h2>
+        <img src="images/vw-mockups.webp" alt="" class="vw-phones" />
+        <a href="#modal-vw" data-modal-target="modal-vw"
+            class="float-btn float-btn--with-icon float-btn--section-bottom-left">
+            <span class="float-btn__label">Learn more</span>
+            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M19.7221 16.1512L18.1055 16.1521L18.1072 11.3208L9.41071 20.0173L8.26697 18.8736L16.9635 10.177L12.1322 10.1788L12.1322 8.56306H18.779C19.0289 8.56314 19.2685 8.66243 19.4452 8.83911C19.6218 9.0158 19.7211 9.25541 19.7212 9.50528V16.1521L19.7221 16.1512Z"
+                    fill="black" />
+            </svg>
+
+        </a>
+    </section>
+    <section class="project-stack" aria-label="More portfolio projects">
+        <img src="images/vw-components.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/vw-design-system.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/vw-moia.webp" alt="" class="project-image" loading="lazy" />
+        <div class="image-frame">
+            <img src="images/everli-landing.webp" alt="" class="project-image" />
+            <a href="#modal-everli-landing" data-modal-target="modal-everli-landing"
+                class="float-btn float-btn--with-icon float-btn--bottom-left">
+                <span class="float-btn__label">Learn more</span>
+                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19.7221 16.1512L18.1055 16.1521L18.1072 11.3208L9.41071 20.0173L8.26697 18.8736L16.9635 10.177L12.1322 10.1788L12.1322 8.56306H18.779C19.0289 8.56314 19.2685 8.66243 19.4452 8.83911C19.6218 9.0158 19.7211 9.25541 19.7212 9.50528V16.1521L19.7221 16.1512Z"
+                        fill="black" />
+                </svg>
+
+            </a>
+        </div>
+        <img src="images/everli-mockups.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/everli-web.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/everli-skyview.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/everli-shopper.webp" alt="" class="project-image" loading="lazy" />
+    </section>
+
+    <section class="acebears-section" aria-label="Acebears website design">
+        <img src="images/acebears-bg.webp" alt="" class="acebears-bg" loading="lazy" />
+
+        <div class="falling-symbols" aria-hidden="true">
+            <img src="images/symbol-1.webp" alt="" class="symbol symbol-1" />
+            <img src="images/symbol-2.webp" alt="" class="symbol symbol-2" />
+            <img src="images/symbol-3.webp" alt="" class="symbol symbol-3" />
+            <img src="images/symbol-4.webp" alt="" class="symbol symbol-4" />
+            <img src="images/symbol-5.webp" alt="" class="symbol symbol-5" />
+            <img src="images/symbol-6.webp" alt="" class="symbol symbol-6" />
+        </div>
+    </section>
+    <section class="project-stack" style="position: relative;" aria-label="More portfolio projects">
+        <img src="images/helbiz-mockups.webp" alt="" class="project-image" loading="lazy" />
+        <img src="images/helbiz.webp" alt="" class="project-image" loading="lazy" />
+        <a href="#top" class="float-btn float-btn--back-to-top">Back to top</a>
+    </section>
+
+    <footer class="site-footer">
+        <span>© 2026 Sonja Miletić</span>
+    </footer>
+
+    <script>
+        (function () {
+            const overlay = document.querySelector(".scroll-blur-overlay");
+            let hideTimeout = null;
+
+            document.addEventListener("click", function (event) {
+                const trigger = event.target.closest('a[href="#top"]');
+                if (!trigger) return;
+
+                event.preventDefault();
+
+                const startY = window.scrollY || window.pageYOffset;
+                if (startY <= 0) return;
+
+                const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (prefersReducedMotion) {
+                    window.scrollTo(0, 0);
+                    return;
+                }
+
+                const duration = 1450;
+                const startTime = performance.now();
+
+                clearTimeout(hideTimeout);
+                trigger.classList.add("is-fading");
+
+                if (overlay) {
+                    overlay.style.transition = "opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+                    overlay.style.opacity = "1";
+                }
+
+                function easeInOutCubic(t) {
+                    return t < 0.5
+                        ? 4 * t * t * t
+                        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                }
+
+                function step(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = easeInOutCubic(progress);
+
+                    window.scrollTo(0, Math.round(startY * (1 - eased)));
+
+                    // Smoothly fade out over the last 25% of the scroll
+                    if (overlay) {
+                        const fadeStart = 0.75;
+                        if (progress > fadeStart) {
+                            const fadeProgress = (progress - fadeStart) / (1 - fadeStart);
+                            overlay.style.transition = "none";
+                            overlay.style.opacity = String(Math.max(0, 1 - fadeProgress));
+                        }
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        if (overlay) {
+                            overlay.style.opacity = "0";
+                            overlay.style.transition = "";
+                        }
+                        hideTimeout = setTimeout(function () {
+                            trigger.classList.remove("is-fading");
+                        }, 500);
+                    }
+                }
+
+                requestAnimationFrame(step);
+            });
+        })();
+    </script>
+    <div class="detail-modal-backdrop" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="detail-modal" tabindex="-1">
+            <button type="button" class="detail-modal__close" id="detailModalClose" aria-label="Close modal">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M15.2441 3.57739L16.4226 4.7559L11.1785 9.99997L16.4226 15.2441L15.2441 16.4226L9.99999 11.1784L4.75592 16.4226L3.57741 15.2441L8.82147 9.99997L3.57741 4.7559L4.75592 3.57739L9.99999 8.82146L15.2441 3.57739Z"
+                        fill-rule="evenodd" clip-rule="evenodd" fill="black" />
+                </svg>
+
+            </button>
+            <div class="detail-modal__content" id="detailModalContent"></div>
+        </div>
+    </div>
+
+    <template id="modal-everli-creme">
+        <h2 class="detail-modal__title">A kitchen companion that turns chef-led videos into delivered groceries, built
+            to be used with messy hands</h2>
+        <div class="detail-modal__body">
+            <p>On the business side, Creme (a platform of famous chefs and high-production video recipes) and Everli
+                (Italy’s on-demand personal shopper grocery platform) wanted to merge their strengths into a single web
+                experience, turning culinary inspiration directly into grocery orders.</p>
+            <div class="detail-modal__meta">
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Role</div>
+                    <div class="detail-modal__meta-value">Sole Designer</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Team</div>
+                    <div class="detail-modal__meta-value">Cross-functional</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Duration</div>
+                    <div class="detail-modal__meta-value">Ongoing</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Year</div>
+                    <div class="detail-modal__meta-value">2026</div>
+                </div>
+            </div>
+            <hr class="detail-modal__divider" />
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">The problem</h3>
+            <p class="is-muted">Cooking from online recipes is a broken, multi-app experience. Users find a recipe on
+                one platform,
+                manually write down ingredients, hunt for the right quantities in a grocery app, and then struggle to
+                follow instructions on a screen with messy hands.</p>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">My role & ownership</h3>
+            <p class="is-muted">I led the 0-to-1 design and prototyping of the web platform across desktop, tablet, and
+                mobile.</p>
+            <ol class="detail-modal__steps">
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">01</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Architecture & user flows</h4>
+                        <p class="detail-modal__step-desc">
+                            Defining the information architecture and end-to-end user flows from recipe discovery to
+                            checkout.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">02</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Visual-first UI</h4>
+                        <p class="detail-modal__step-desc">
+                            Crafting a visual-first interface that puts chef storytelling and step-by-step video front
+                            and center.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">03</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">1-click cart experience</h4>
+                        <p class="detail-modal__step-desc">
+                            Designing the 1-click cart flow, allowing users to pick a local store and automatically
+                            populate their cart with the exact ingredient amounts needed for a recipe.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">04</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Admin & curation tools</h4>
+                        <p class="detail-modal__step-desc">
+                            Collaborating on the admin panel structure so internal teams could curate custom recipe
+                            categories and featured chefs.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+            <img src="images/cremexeverli.webp" alt="" class="project-image" loading="lazy" />
+            <h3 class="detail-modal__subtitle">Business constraints & tradeoffs</h3>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <p class="is-muted"><strong>Designing around Creme’s API limitations.</strong> Because we were pulling
+                recipe data directly
+                from Creme’s existing API, we couldn't invent arbitrary data structures. I had to map the site
+                architecture and filtering logic around what the API actually exposed, finding creative UI solutions to
+                keep navigation intuitive without requiring heavy backend rewrites.</p>
+            <p class="is-muted"><strong>Editorial control vs. automated sync.</strong> Everli’s business team needed the
+                flexibility to run seasonal campaigns, spotlight specific chefs, and group recipes into custom
+                categories. We balanced this by designing a lightweight admin layer on top of the API feed rather than
+                hardcoding collections.</p>
+            <p class="is-muted"><strong>Editorial immersion vs. e-commerce conversion.</strong> Heavy grocery UI
+                (prices, store pickers, cart badges) can easily ruin the appeal of high-end culinary content. The
+                tradeoff was keeping the browsing experience clean and magazine-like, while anchoring a persistent,
+                low-friction 1-click "Shop this recipe" action that lets users select their store and convert without
+                losing their place.</p>
+            <img src="images/creme-everli-shopping.webp" alt="" class="project-image" loading="lazy" />
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">How real-world context shaped the design</h3>
+            <blockquote class="detail-modal__quote">
+                Designing for a kitchen isn't like designing for a couch.
+            </blockquote>
+            <p class="is-muted">Users have wet, oily, or
+                flour-covered hands and are often standing a few feet away from their tablet or laptop. To make the
+                cooking mode genuinely usable, I prioritized "hands-light" interaction patterns.</p>
+            <p class="is-muted"><strong>Effortless navigation.</strong> Large swipe targets on mobile/tablet and full
+                keyboard shortcuts on desktop so users can jump between steps without precise tapping.</p>
+            <p class="is-muted"><strong>Distance legibility.</strong> Oversized, bold typography and high-contrast step
+                layouts readable from across a kitchen counter.</p>
+            <p class="is-muted"><strong>Ambient feedback.</strong> Built-in interactive timers paired with subtle sound
+                effects so users can track cooking steps by ear without constantly looking at the screen.</p>
+            <img src="images/everli-creme-tablet.webp" alt="" class="project-image" loading="lazy" />
+
+
+
+        </div>
+    </template>
+
+    <template id="modal-vw">
+        <h2 class="detail-modal__title">How we took delayed trips from a top-3 user complaint to the bottom of the
+            list (without making the cars drive faster)</h2>
+        <div class="detail-modal__body">
+            <p>In autonomous ride-hailing, riders can't call a driver to ask "Where are you?", so the app is the only
+                point
+                of trust. Previously, MOIA riders only saw a single static pickup ETA. When traffic shifted or a vehicle
+                was delayed, the experience broke down: riders didn't know when to start walking, struggled to locate
+                their exact pickup stop or vehicle number, and felt blindsided by sudden wait-time jumps.
+                As a result, <strong>delayed trips sat among the top-3 user complaints</strong> across customer support.
+            </p>
+            <div class="detail-modal__meta">
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Role</div>
+                    <div class="detail-modal__meta-value">Product Designer</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Team</div>
+                    <div class="detail-modal__meta-value">Cross-functional</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Duration</div>
+                    <div class="detail-modal__meta-value">6 months</div>
+                </div>
+                <div class="detail-modal__meta-item">
+                    <div class="detail-modal__meta-label">Year</div>
+                    <div class="detail-modal__meta-value">2024</div>
+                </div>
+            </div>
+            <hr class="detail-modal__divider" />
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">Owning the trip from booking to drop-off</h3>
+            <p class="is-muted">
+                I owned the end-to-end trip experience (booking to drop-off) as the
+                <strong>sole Product Designer</strong> in a multidisciplinary team.
+            </p>
+            <p class="is-muted"><strong>End-to-end redesign.</strong> Overhauled time-sensitive flows including pickup
+                navigation, perceived wait times, live notifications, delays, and cancellations.</p>
+            <p class="is-muted"><strong>Cross-functional alignment.</strong> Partnered directly with Backend Engineering
+                on data constraints, Data Analytics on baseline metrics, and Customer Support to audit real rider
+                complaints.</p>
+            <p class="is-muted"><strong>Continuous research.</strong> Ran hands-on field testing in Hamburg and monthly
+                on-site/online usability sessions across diverse age groups, genders, and both first-time and frequent
+                riders.</p>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">What riding Hamburg in the rain taught me</h3>
+            <p class="is-muted">
+                Before touching Figma, I spent days riding and stress-testing the
+                service across Hamburg in every edge-case scenario. Pairing those field
+                observations with monthly user testing and support logs uncovered three
+                critical insights:
+            </p>
+            <div class="detail-modal__meta detail-modal__meta--3col detail-modal__meta--outlined">
+                <div class="detail-modal__meta-item">
+                    <span class="detail-modal__meta-emoji" aria-hidden="true">🌍</span>
+                    <br>
+                    <div class="detail-modal__meta-value">Cultural expectations matter</div>
+                    <div class="detail-modal__meta-value">
+                        Designing for Hamburg meant understanding the German mindset around
+                        mobility. Riders value directness, predictability, and precision over
+                        overly playful or vague UI.
+                    </div>
+                </div>
+
+                <div class="detail-modal__meta-item">
+                    <span class="detail-modal__meta-emoji" aria-hidden="true">🚌</span>
+                    <br>
+                    <div class="detail-modal__meta-value">Spotting the vehicle in time</div>
+                    <div class="detail-modal__meta-value">
+                        Riders consistently struggled to identify their exact vehicle number in time once it arrived.
+                    </div>
+                </div>
+
+                <div class="detail-modal__meta-item">
+                    <span class="detail-modal__meta-emoji" aria-hidden="true">🌧️</span>
+                    <br>
+                    <div class="detail-modal__meta-value">Not all delays feel the same</div>
+                    <div class="detail-modal__meta-value">
+                        Waiting a few extra minutes on a sunny afternoon feels completely different from waiting in
+                        Hamburg rain or late at night.
+                    </div>
+                </div>
+            </div>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">Designing for the wait, not just the ride</h3>
+            <p class="is-muted">
+                Working closely with Backend Engineering, I replaced the static ETA with
+                a <strong>progressive, state-based communication system</strong>:
+            </p>
+            <ol class="detail-modal__steps">
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">01</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Introduced dynamic waiting states</h4>
+                        <p class="detail-modal__step-desc">
+                            Instead of showing a brittle, exact minute far in advance, the UI now adapts as the trip
+                            approaches. Starting with a broader time window that narrows as live traffic data sharpens,
+                            then shifting into a clear "time to walk" prompt (factoring in walking distance and a
+                            built-in buffer), followed by early vehicle assignment (highlighting the specific MOIA
+                            vehicle number on the map), and finally a geofenced "almost at your stop" alert.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">02</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Tiered, context-aware delay alerts</h4>
+                        <p class="detail-modal__step-desc">
+                            Rather than treating every delay with the same alarm, I split them by rider impact. If only
+                            the drop-off is delayed, the UI informs calmly so the rider stays focused on boarding. If
+                            both pickup and drop-off are delayed, high-urgency red states and push notifications kick
+                            in. For pickup delays, we introduced context-aware thresholds, factoring in local weather,
+                            time of day, and seasonality, so urgency is triggered only when the wait genuinely feels too
+                            long.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">03</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">Pickup stop finder</h4>
+                        <p class="detail-modal__step-desc">
+                            Alongside external navigation (Google/Apple Maps), I integrated Google Street View for every
+                            stop so riders could visually recognize exactly where to stand, cutting down rider-caused
+                            delays. Once a rider enters the stop's proximity zone, the map confirms they are in the
+                            right place and only need to wait.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+            <img src="images/moia-dynamic-waiting-states.webp" alt="" class="project-image" loading="lazy" />
+        </div>
+        <div class="detail-modal__spacer" aria-hidden="true"></div>
+        <h3 class="detail-modal__subtitle">Balancing traffic volatility against rider anxiety</h3>
+        <div class="detail-modal__spacer" aria-hidden="true"></div>
+        <p class="is-muted"><strong>Backend precision vs. user trust.</strong> Early in a booking, traffic and routing
+            data are inherently volatile. The tradeoff was intentionally showing less precision early on (a time range
+            instead of a single minute) to avoid breaking trust with constant ETA jumps later.</p>
+        <br>
+        <p class="is-muted"><strong>Urgency vs. notification fatigue.</strong> Alerting riders about every minor shift
+            creates anxiety. Staying silent causes frustration. Splitting delays into calm vs. urgent tiers, and tying
+            push notifications to real-world discomfort thresholds, kept communication helpful rather than noisy.</p>
+        <br>
+        <p class="is-muted"><strong>External maps vs. in-app guidance.</strong> Building custom turn-by-turn walking
+            navigation from scratch wasn't worth the engineering cost. Keeping external map handoff while adding Street
+            View and a local arrival confirmation solved the "last 20 meters" confusion at a fraction of the effort.</p>
+        <div class="detail-modal__spacer" aria-hidden="true"></div>
+        <img src="images/moia-pickup-finder.webp" alt="" class="project-image" loading="lazy" />
+        <hr class="detail-modal__divider" />
+        <h3 class="detail-modal__subtitle">From a top-3 complaint to the bottom of the list</h3>
+        <blockquote class="detail-modal__quote">
+            <strong>+2% revenue uplift</strong> and <strong>+2.5% conversion rate</strong> across the core ride-hailing
+            flow.
+        </blockquote>
+        <p class="is-muted">By replacing rigid ETAs with calm, context-aware guidance, we turned the most stressful part
+            of an autonomous trip into a predictable experience riders trusted.</p>
+        </div>
+    </template>
+
+    <template id="modal-everli-landing">
+        <h2 class="detail-modal__title">How I connected Figma to live dev keys via MCP to streamline bilingual design
+            and catch layout bugs early</h2>
+        <div class="detail-modal__body">
+            <p>Designing for a bilingual product (English and Italian) created constant friction between design and
+                engineering. We were running into three recurring issues:</p>
+            <ol class="detail-modal__steps">
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">01</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">For designers</h4>
+                        <p class="detail-modal__step-desc">
+                            Maintaining separate English and Italian versions of every flow doubled file maintenance.
+                            Because we typically designed in English first, copy quickly drifted out of sync with the
+                            actual en.json and it.json files developers shipped.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">02</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">For stakeholders & PMs</h4>
+                        <p class="detail-modal__step-desc">
+                            Local teams couldn't review flows in Italian without waiting for designers to manually
+                            translate screens, slowing down sign-off.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="detail-modal__step">
+                    <span class="detail-modal__step-num">03</span>
+                    <div class="detail-modal__step-content">
+                        <h4 class="detail-modal__step-title">For end-users</h4>
+                        <p class="detail-modal__step-desc">
+                            Italian copy is typically 15–30% longer than English. Overflowing buttons, truncated labels,
+                            and broken navigation bars were often only discovered in staging or production, hurting
+                            readability and accessibility for Italian-speaking customers.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">The idea</h3>
+            <p class="is-muted">Instead of manually pasting translations or maintaining duplicate pages, I wanted a
+                headless, 1-click Figma plugin that connects directly to our developers' translation keys via an MCP
+                server. From Figma's Plugins menu or Quick Actions bar, anyone with access can click "Switch to English"
+                or "Switch to
+                Italiano" and watch every screen on the current page update in place, using the exact same source of
+                truth
+                as engineering.</p>
+            <img src="images/plugin-screenshot-1.png" alt="" class="project-image" loading="lazy" />
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">How it was built</h3>
+            <p class="is-muted">We split the system into two lightweight parts. <strong>1. An HTTP MCP server</strong>
+                that reads the developers' live en.json and it.json
+                locale files and exposes them as a single source of truth. <strong>2. A headless Figma plugin</strong>
+                with no floating window to clutter the canvas.
+                Clicking a language command fetches the latest dictionary from the MCP server, shows a subtle bottom
+                loading toast, loads the required fonts, and swaps every linked text layer on the page.</p>
+            <hr class="detail-modal__divider" />
+            <h3 class="detail-modal__subtitle">My workflow as a designer</h3>
+            <p class="is-muted">Because developers define the translation keys in the repo first, my role shifted from
+                managing copy to linking components and designing resilient layouts.</p>
+            <p class="is-muted"><strong>Defined the product experience.</strong> Designed a 1-click switching
+                flow triggered directly from Figma’s Plugins menu and Quick Actions bar, paired with a non-intrusive
+                bottom toast notification.</p>
+            <p class="is-muted"><strong>Designed the key-linking workflow.</strong> Because developers already owned the
+                translation keys in the codebase, I designed a secondary modal featuring an Auto-match page
+                scan and a live search picker so designers could bind layers to dev keys without leaving Figma.</p>
+            <p class="is-muted"><strong>Refactored core components.</strong> Audited and updated our master design
+                system components with Auto Layout and explicit truncation rules so
+                layouts flexed cleanly when languages switched.</p>
+            <p class="is-muted"><strong>Partnered with engineering.</strong> Collaborated with developers to define the
+                MCP server contract and set up private organization-wide distribution.</p>
+            <img src="images/plugin-screenshot-2.png" alt="" class="project-image" loading="lazy" />
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <h3 class="detail-modal__subtitle">Impact & issues solved</h3>
+            <div class="detail-modal__spacer" aria-hidden="true"></div>
+            <p class="is-muted"><strong>Zero duplicate localization frames.</strong> One clean set of screens serves
+                both languages, cutting file maintenance in half.</p>
+            <p class="is-muted"><strong>100% copy parity with production.</strong> Designers and developers reference
+                the exact same keys, eliminating "which version of the copy is right?" back-and-forth during handoff.
+            </p>
+            <p class="is-muted"><strong>Layout bugs caught in Figma, not QA.</strong> Stress-testing Italian copy takes
+                one click during the design phase rather than waiting for staging builds.</p>
+            <p class="is-muted"><strong>Faster stakeholder reviews.</strong> Product managers and local teams
+                (marketing, brand) can review
+                any flow in their preferred language without asking designers to manually translate screens first.</p>
+            <img src="images/plugin-comparison.png" alt="" class="project-image" loading="lazy" />
+        </div>
+    </template>
+    <script>
+        (function () {
+            const backdrop = document.getElementById("detailModalBackdrop");
+            const detailModal = document.querySelector(".detail-modal");
+            detailModal.addEventListener("scroll", () => {
+                detailModal.classList.toggle("is-scrolled", detailModal.scrollTop > 8);
+            });
+            const content = document.getElementById("detailModalContent");
+            const closeBtn = document.getElementById("detailModalClose");
+            let lastFocusedTrigger = null;
+
+            function openModal(templateId, triggerEl) {
+                const tpl = document.getElementById(templateId);
+                if (!tpl) return;
+
+                lastFocusedTrigger = triggerEl || document.activeElement;
+                content.innerHTML = "";
+                content.appendChild(tpl.content.cloneNode(true));
+
+                backdrop.classList.add("is-open");
+                detailModal.scrollTop = 0;
+                detailModal.classList.remove("is-scrolled");
+                backdrop.setAttribute("aria-hidden", "false");
+                document.documentElement.style.overflow = "hidden";
+                closeBtn.focus();
+            }
+
+            function closeModal() {
+                if (!backdrop.classList.contains("is-open")) return;
+
+                backdrop.classList.remove("is-open");
+                backdrop.setAttribute("aria-hidden", "true");
+                document.documentElement.style.overflow = "";
+
+                if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+                    lastFocusedTrigger.focus();
+                }
+            }
+
+            const initialHash = window.location.hash.replace(/^#/, "");
+            if (initialHash && document.getElementById(initialHash)) {
+                openModal(initialHash, null);
+            }
+
+            window.addEventListener("hashchange", function () {
+                const hashId = window.location.hash.replace(/^#/, "");
+                if (hashId && document.getElementById(hashId)) {
+                    openModal(hashId, null);
+                }
+            });
+
+            document.addEventListener("click", function (e) {
+                const trigger = e.target.closest("[data-modal-target]");
+                if (trigger) {
+                    e.preventDefault();
+                    openModal(trigger.getAttribute("data-modal-target"), trigger);
+                    return;
+                }
+
+                if (e.target === backdrop) {
+                    closeModal();
+                }
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const openModalFromHash = () => {
+                const targetId = window.location.hash.slice(1);
+                if (!targetId) return;
+
+                const trigger = Array.from(
+                    document.querySelectorAll('[data-modal-target]')
+                ).find((el) => el.dataset.modalTarget === targetId);
+
+                if (trigger) {
+                    trigger.click();
+                }
+            };
+
+            openModalFromHash();
+            window.addEventListener('hashchange', openModalFromHash);
+        });
+    </script>
+</body>
+
+</html>
