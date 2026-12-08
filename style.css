@@ -14,6 +14,40 @@
           --surface-control-hover: #e6e6e6;
       }
 
+      .page-loader {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: var(--surface-primary, #ffffff);
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      .page-loader.is-hidden {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+      }
+
+      .page-loader__spinner {
+          width: 28px;
+          height: 28px;
+          border: 3px solid rgba(0, 0, 0, 0.12);
+          border-top-color: var(--text-accent, #0121B7);
+          border-radius: 50%;
+          animation: page-loader-spin 0.7s linear infinite;
+      }
+
+      @keyframes page-loader-spin {
+          to {
+              transform: rotate(360deg);
+          }
+      }
+
       html {
           scroll-behavior: smooth;
       }

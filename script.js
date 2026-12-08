@@ -1,3 +1,44 @@
+function initPageLoader() {
+    const loader = document.getElementById("pageLoader");
+    if (!loader) return;
+
+    // Wait only for the first 8 visible images (your 5 marquee cards + top projects),
+    // skipping cloned marquee groups and hidden modal images
+    const firstImages = Array.from(document.querySelectorAll("img"))
+        .filter(
+            (img) =>
+                !img.closest(".detail-modal-backdrop") &&
+                !img.closest('[aria-hidden="true"]')
+        )
+        .slice(0, 8);
+
+    const waitForImage = (img) => {
+        const decodeImage = () => (img.decode ? img.decode().catch(() => { }) : Promise.resolve());
+
+        if (img.complete && img.naturalWidth > 0) {
+            return decodeImage();
+        }
+
+        return new Promise((resolve) => {
+            const done = () => decodeImage().finally(resolve);
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+        });
+    };
+
+    // Safety cap (2.5s) so visitors on slow connections aren't stuck on a spinner
+    const maxWait = new Promise((resolve) => setTimeout(resolve, 2500));
+
+    Promise.race([
+        Promise.all(firstImages.map(waitForImage)),
+        maxWait
+    ]).then(() => {
+        loader.classList.add("is-hidden");
+    });
+}
+
+initPageLoader();
+
 function initMarquee(copies = 2) {
     const track = document.querySelector(".marquee-track");
     const originalGroup = track?.querySelector(".marquee-group");
