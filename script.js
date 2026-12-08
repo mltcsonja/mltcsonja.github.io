@@ -1,3 +1,20 @@
+function initMarquee(copies = 2) {
+    const track = document.querySelector(".marquee-track");
+    const originalGroup = track?.querySelector(".marquee-group");
+    if (!track || !originalGroup) return;
+
+    for (let i = 0; i < copies; i++) {
+        const clone = originalGroup.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("img").forEach((img) => {
+            img.alt = "";
+        });
+        track.appendChild(clone);
+    }
+}
+
+initMarquee(2);
+
 (function () {
     const overlay = document.querySelector(".scroll-blur-overlay");
     let hideTimeout = null;

@@ -108,6 +108,7 @@
           height: 324px;
           background-color: #000000;
           padding: 12px 0;
+          box-sizing: border-box;
           overflow: hidden;
           display: flex;
           align-items: center;
@@ -116,8 +117,6 @@
       .marquee-track {
           display: flex;
           width: max-content;
-          animation: marquee-scroll 80s linear infinite;
-          will-change: transform;
       }
 
       .marquee-group {
@@ -125,13 +124,14 @@
           gap: 12px;
           padding-right: 12px;
           flex-shrink: 0;
+          animation: marquee-scroll 60s linear infinite;
+          /* raise to 60s–80s if you want it slower */
       }
 
       .marquee-card {
           width: 300px;
           height: 300px;
           border-radius: 32px;
-          overflow: hidden;
           flex-shrink: 0;
           display: block;
           object-fit: cover;
@@ -143,12 +143,12 @@
           }
 
           to {
-              transform: translateX(-50%);
+              transform: translateX(-100%);
           }
       }
 
       @media (prefers-reduced-motion: reduce) {
-          .marquee-track {
+          .marquee-group {
               animation: none;
           }
       }
@@ -903,6 +903,17 @@
 
       @media (max-width: 640px) {
 
+          .marquee-section {
+              height: auto;
+          }
+
+          .marquee-card {
+              width: 220px;
+              /* change both width and height together (e.g. 200px) to keep 1:1 ratio */
+              height: 220px;
+              border-radius: 24px;
+          }
+
           .float-btn.float-btn--with-icon {
               width: 44px;
               height: 44px;
@@ -976,7 +987,7 @@
       }
 
       @media (max-width: 600px) {
-        
+
           .top-nav {
               padding: 0 16px;
               gap: 20px;
