@@ -126,6 +126,21 @@
           cursor: default;
       }
 
+      .hero-heading-row {
+          display: flex;
+          align-items: baseline;
+          /* lines up the bottom of both text lines; use "center" for vertical centering */
+          flex-wrap: wrap;
+          /* drops cleanly onto a second line on narrow mobile screens */
+          gap: 8px 16px;
+          margin-bottom: 16px;
+          /* match your current .hero-title bottom margin */
+      }
+
+      .hero-heading-row .hero-title,
+      .hero-heading-row .hero-tagline {
+          margin: 0;
+      }
 
       .hero-description {
           max-width: 800px;
@@ -135,6 +150,10 @@
           line-height: 37px;
           letter-spacing: 0;
           color: var(--text-primary);
+      }
+
+      .hero-tagline {
+          font-size: 18px;
       }
 
       .marquee-section {
